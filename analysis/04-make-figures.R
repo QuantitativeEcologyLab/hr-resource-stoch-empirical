@@ -364,7 +364,7 @@ p_int <-
   scale_fill_gradientn(name = "Home-range size (km\U00B2)",
                        colors = hr_pal, labels = exp,
                        na.value = "transparent",
-                       breaks = log(10^seq(-2, 8, by = 2))) +
+                       breaks = log(10^seq(-2, 8, by = 1))) +
   theme(legend.position = "top", legend.key.width = rel(2))
 p_int
 cli::cli_alert_info(paste0(
@@ -381,7 +381,7 @@ low_mean <- r_mean_ndvi < 0.2; plot(low_mean)
 med_mean <- abs(r_mean_ndvi - 0.4) < 0.05; plot(med_mean)
 high_mean <- r_mean_ndvi > 0.5; plot(high_mean)
 
-# cutoffs for variance (not even because distribution is skewed)
+# cutoffs for variance (not symmetrical because distribution is skewed)
 round(quantile(values(r_var_ndvi), na.rm = TRUE), 3)
 low_var <- r_var_ndvi < 0.005; plot(low_var)
 med_var <- abs(r_var_ndvi - 0.011) < 0.0025; plot(med_var)
