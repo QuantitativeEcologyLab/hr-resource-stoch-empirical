@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2026.10.17)  12 DEC 2026 09:39
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2026.10.17)  31 DEC 2026 10:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1217,32 +1217,31 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 ]
 
 [5]
+File: ../figures/p-1.png Graphic file (type bmp)
+<../figures/p-1.png>
+
+LaTeX Warning: Float too large for page by 24.93321pt on input line 197.
+
+File: ../figures/p-2.png Graphic file (type bmp)
+<../figures/p-2.png>
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 213.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 5.00046pt on input line 213.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 4.99947pt on input line 213.
+
 
 [6]
 
 [7]
 
 [8]
-Missing character: There is no ≈ in font [lmroman12-regular]:mapping=tex-text;!
-
-
-[9]
-File: ../figures/p-1.png Graphic file (type bmp)
-<../figures/p-1.png>
-
-LaTeX Warning: Float too large for page by 24.93321pt on input line 293.
-
-File: ../figures/p-2.png Graphic file (type bmp)
-<../figures/p-2.png>
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 301.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00046pt on input line 301.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 301.
 File: ../figures/p-3.png Graphic file (type bmp)
 <../figures/p-3.png>
 
+
+[9]
 
 [10]
 
@@ -1250,11 +1249,11 @@ File: ../figures/p-3.png Graphic file (type bmp)
 
 [12]
 
-[13]
-
-[14
+[13
 
 ]
+
+[14]
 
 [15]
 
@@ -1267,11 +1266,11 @@ L3 programming layer <2025-09-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 21540 strings out of 403197
- 389088 string characters out of 5455936
- 1008754 words of memory out of 5000000
- 49769 multiletter control sequences out of 15000+600000
- 635157 words of font info for 102 fonts, out of 8000000 for 9000
+ 21548 strings out of 403197
+ 389233 string characters out of 5455936
+ 1002110 words of memory out of 5000000
+ 49779 multiletter control sequences out of 15000+600000
+ 635149 words of font info for 101 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  90i,10n,114p,2201b,696s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
