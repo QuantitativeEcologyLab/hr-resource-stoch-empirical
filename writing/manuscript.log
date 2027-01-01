@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2026.10.17)  31 DEC 2026 10:20
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2026.10.17)  31 DEC 2026 22:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1249,29 +1249,33 @@ File: ../figures/p-3.png Graphic file (type bmp)
 
 [12]
 
-[13
+[13]
+
+[14
 
 ]
-
-[14]
 
 [15]
 
 [16]
 
-[17] (manuscript.aux)
+[17]
+
+[18]
+
+[19] (manuscript.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 21548 strings out of 403197
- 389233 string characters out of 5455936
- 1002110 words of memory out of 5000000
- 49779 multiletter control sequences out of 15000+600000
- 635149 words of font info for 101 fonts, out of 8000000 for 9000
+ 21563 strings out of 403197
+ 389608 string characters out of 5455936
+ 1002524 words of memory out of 5000000
+ 49792 multiletter control sequences out of 15000+600000
+ 635157 words of font info for 102 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  90i,10n,114p,2201b,696s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on manuscript.pdf (17 pages).
+Output written on manuscript.pdf (19 pages).

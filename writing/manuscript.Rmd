@@ -152,7 +152,7 @@ Since each of the four habitat types will have different carrying capacities and
 knitr::include_graphics("../figures/p-1.png")
 ```
 
-Using a large intercontinental telemetry dataset with `r n_M_locations` million locations of `r n_animals` animals from `r n_species` distinct species (Fig. \@ref(fig:data-fig)), we present provide estimates of the effects of resource abundance and stochasticity on the range sizes of terrestrial mammals'. We use long-term estimates of spatiotemporal mean NDVI and variance in NDVI as proxies for resource abundance and stochasticity, respectively. To account for the nonlinear effects of the two variables, including nonlinear interaction effects, we model the relationships using a Generalized Additive Model [@wood_generalized_2017] (GAM). The GAM included a smooth term of mean NDVI, a smooth term of NDVI variance, and a smooth interaction of the two NDVI variables. Additionally, the model corrected for: (1) the scaling of energetic needs with body size [@brown_toward_2004] via a parametric effect of log-transformed body mass (kg) and (2) the uncertainty of range sizes via a smooth term of log-transformed home-range effective sample size [@noonan_comprehensive_2019]. This second term corrected for potential range size overestimation when estimates with small sample sizes and also removed overdispersion in the deviance residuals.
+Using a large intercontinental telemetry dataset with `r n_M_locations` million locations of `r n_animals` animals from `r n_species` distinct species (Fig. \@ref(fig:data-fig)), we present provide estimates of the effects of resource abundance and stochasticity on the range sizes of terrestrial mammals'. We use long-term estimates of spatiotemporal mean NDVI and variance in NDVI as proxies for resource abundance and stochasticity, respectively. To account for the nonlinear effects of the two variables, including nonlinear interaction effects, we model the relationships using a Generalized Additive Model [@wood_generalized_2017]. The GAM included a smooth term of mean NDVI, a smooth term of NDVI variance, a smooth interaction of the two NDVI variables, and a random effect of species. Additionally, the model corrected for: (1) the scaling of energetic needs with body size [@brown_toward_2004] via a parametric effect of log-transformed body mass (kg) and (2) the uncertainty of range sizes via a smooth term of log-transformed home-range effective sample size [@silva_autocorrelationinformed_2022]. This second term corrected for potential range size overestimation when estimates with small sample sizes and also removed overdispersion in the deviance residuals.
 
 ```{r}
 m_0 <- readRDS("../models/hr-hgam-mass-only.rds")
@@ -164,7 +164,7 @@ int <- round(unname(coef(m)["(Intercept)"]), 4)
 log_mass <- round(unname(coef(m)["log(mass_kg)"]), 4)
 ```
 
-When body size was included as the only predictor, the log-log model produced coefficients that matched previous evidence that the mass exponent was near $\frac 34,$ suggesting an allometric scaling of energetic needs with body size [@brown_toward_2004]. Specifically, the equation was
+When body size was included as the only predictor (along with ), the log-log model produced coefficients that matched previous evidence that the mass exponent was near $\frac 34,$ suggesting an allometric scaling of energetic needs with body size [@brown_toward_2004]. Specifically, the equation was
 
 \begin{equation}
 \log\left(\mathbb{E}(H)\right) = `r int_0` + `r log_mass_0` \log(M).
@@ -192,16 +192,27 @@ Finally, the results presented here should be considered with some important cav
 
 We have demonstrated that resource abundance and stochasticity have complex, nonlinear, and interactive effects on mammals' range sizes, even after accounting for body size and species-specific effects. Our results highlight the importance of accounting for environmental stochasticity when developing new conservation efforts or reviewing the efficacy of existing ones. As climate change and human activity force species to alter the location and size of their ranges, effective conservation will require careful evaluation of concurrent, multifarious environmental dynamics and species' ability to respond. Accounting for both resource abundance and stochastcity will be crucial in understanding how species respond and adapt to rapid and stochastic environmental change.
 
-# {-} Supplementary material
+# Supplementary material {-}
 
-## {-} Materials and Methods
+## Materials and Methods {-}
 
-The telemetry data used in this manuscript were obtained in large part from Movebank [@kays_movebank_2022]. Additional datasets include African buffalo data from [@getz_locoh_2007; @cross_data_2016], pronghorn data from @aikens_pronghorn_2025, coati data from... add subsequent datasets
+The rasters of NDVI mean and variance were the long-term rasters produced in Chapter 2. The telemetry data used in this manuscript were obtained in large part from Movebank [@kays_movebank_2022]. The dataset also included: African buffalo (*Syncerus caffer*) from [@getz_locoh_2007; @cross_data_2016], coati (*Nasua narica*) from @kays_data_2015, pronghorn (*Antilocapra americana*) from @aikens_pronghorn_2025, the animals from Chapter 4, lowland tapirs (*Tapirus terrestris*) from @medici_movement_2022, white-tailed deer (*Odocoileus virginianus*) from [@denicola_effects_2025; @denicola_monitoring_2026].
 
-for coati data, cite:
+Telemetries were checked for outlier locations [@fleming_comprehensive_2020] and cleaned. Afterwards, the `{ctmm}` package was used to fit the variograms, movement models, and Autocorrelated Kernel Density Estimates (AKDEs) of the animals' ranges [@calabrese_ctmm_2016; @silva_autocorrelationinformed_2022]. Animals that were not range-resident or with a well-defined migration range (i.e., less than one complete migration) were identified using the variograms and removed from the dataset. Each remaining animal's AKDE was then used to estimate the animals' range size (using the 95^th^ percentile of the distribution), and the ranges' effective sample size (i.e., the estimated number of range crossings in the telemetry). Individuals with less than four range crossings were dropped from the dataset to avoid inflated, highly uncertain range size estimates.
 
-- R. A. Powell, S. Ellwood, R. Kays. Stink or swim: techniques to meet the challenges for the study and conservation of small critters that hide, swim or climb and may otherwise make themselves unpleasant. In L. Harrington and D. W. Macdonald; Biology and Conservation of Mustelids and Procyonids (in preparation).
-- R. Kays, B. T. Hirsch Data from: Stink or swim: techniques to meet the challenges for the study and conservation of small critters that hide, swim or climb and may otherwise make themselves unpleasant. Movebank Data Repository. DOI:10.5441/001/1.41076dq1 (2015).
+Long-term estimates of NDVI mean and variance were calculated by summing each of the rasters' products with the animal's probability distribution function across space, as estimated by the animal's AKDE. Species' masses and diet composition were appended using v. 1.0 of the Eltron Traits dataset [@wilman_eltontraits_2014]. The mammals' range sizes were then modeled using a Hierarchical Genralized Additive Model fit via the `{mgcv}` package [@wood_generalized_2017; @simpson_method_2026; @pedersen_hierarchical_2019].
+
+The GAM included a smooth term of mean NDVI ($\mu_{\text{NDVI}}$), a smooth term of NDVI variance ($\sigma^2_{\text{NDVI}}$), a tensor product interaction term of the two NDVI variables, and a random effect of species $Z_\text{sp}$. Additionally, the model corrected for: (1) the scaling of energetic needs with body size [@brown_toward_2004] via a parametric effect of log-transformed body mass (kg, $M$) and (2) the uncertainty of range sizes via a smooth term of log-transformed home-range effective sample size [@silva_autocorrelationinformed_2022] ($n_\text{area}$). This second term corrected for potential range size overestimation when estimates with small sample sizes and also removed overdispersion in the deviance residuals. A simpler model that only included a random effect of species, a smooth term of log-transformed home-range effective sample size and a linear term of log-transformed mass was used to compare the model coefficients to the $\frac 34$ scaling exponent of range size with mass [@brown_toward_2004]. The validity of model assumptions was assessed via visual inspection of the models' quantile-quantile plots of the residuals, a histogram of the residuals, and scatterplots of deviance residuals against the linear predictor and the observed values against the models' fitted values. The GAM used a Gamma family with a log link. Therefore, the model was
+
+\begin{equation}\label{eq:model}
+\begin{array}{l}
+H \sim \text{Gamma}(\mu_H, \phi) \\
+\log(\mathbb{E}(H)) = \beta_0 + Z_{\text{sp}} + f_1(\log(n_{\text{area}})) + \beta_2 \log(M) + f_3(\mu_{\text{NDVI}}, \sigma^2_{\text{NDVI}}) \\
+Z_{sp} \sim \text{Normal}(0, \sigma^2_{\text{sp }})
+\end{array}
+\end{equation}
+
+\noindent where $f_3(\mu_{\text{NDVI}}, \sigma^2_{\text{NDVI}})$ indicates the combined smooth term of mean NDVI, NDVI variance, and their interaction. The complexity of each smooth term was optimized via Residual Marginal Likelihood [@wood_generalized_2017] (REML).
 
 \clearpage
 
@@ -211,3 +222,5 @@ for coati data, cite:
 :::
 
 # Acknowledgments
+
+TODO: populate
